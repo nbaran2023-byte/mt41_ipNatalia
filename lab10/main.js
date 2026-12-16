@@ -1,154 +1,108 @@
-// Лабораторна робота №10
-// Варіант 1
 
-// Функція для виведення результатів
-function showResult(id, text) {
-    document.getElementById(id).textContent = text;
-    console.log(text);
-}
+console.log("ЛАБОРАТОРНА РОБОТА №10");
+console.log("ВАРІАНТ 1");
 
 
-// =====================================
-// ЗАВДАННЯ 1. ПОБУДОВА РОМБА З ЦИФР
-// =====================================
+// ========== ЗАВДАННЯ 1 ==========
+// Побудова ромба з цифр
 
-function task1() {
+console.log("ЗАВДАННЯ 1. РОМБ");
 
-    let n = Number(prompt("Введіть розмір ромба n:"));
+let n = Number(prompt("Завдання 1. Введіть розмір ромба n:"));
 
-    if (!Number.isInteger(n) || n < 1 || n > 20) {
-        alert("Введіть ціле число від 1 до 20!");
-        return;
-    }
+if (Number.isInteger(n) && n >= 1 && n <= 9) {
 
-    let result = "";
+    // Верхня частина ромба
+    for (let i = 1; i <= n; i++) {
+        let row = " ".repeat(n - i);
 
-    for (let i = 1; i <= 2 * n - 1; i++) {
-
-        let level;
-
-        if (i <= n) {
-            level = i;
-        } else {
-            level = 2 * n - i;
-        }
-
-        let row = " ".repeat(n - level);
-
-        for (let j = 1; j <= level; j++) {
+        for (let j = 1; j <= i; j++) {
             row += j;
         }
 
-        for (let j = level - 1; j >= 1; j--) {
+        for (let j = i - 1; j >= 1; j--) {
             row += j;
         }
 
-        result += row + "\n";
+        console.log(row);
     }
 
-    showResult("result1", result);
+    // Нижня частина ромба
+    for (let i = n - 1; i >= 1; i--) {
+        let row = " ".repeat(n - i);
+
+        for (let j = 1; j <= i; j++) {
+            row += j;
+        }
+
+        for (let j = i - 1; j >= 1; j--) {
+            row += j;
+        }
+
+        console.log(row);
+    }
+
+} else {
+    console.log("Помилка! Введіть ціле число від 1 до 9.");
 }
 
 
-// =====================================
-// ЗАВДАННЯ 2. СУМА ЧИСЛОВОГО РЯДУ
-// =====================================
+// ========== ЗАВДАННЯ 2 ==========
+// Обчислення суми числового ряду
 
-function task2() {
+console.log("ЗАВДАННЯ 2. СУМА РЯДУ");
 
-    let n = Number(prompt("Введіть кількість членів ряду n:"));
+let count = Number(prompt("Завдання 2. Введіть кількість членів ряду n:"));
 
-    if (!Number.isInteger(n) || n < 1 || n > 10000) {
-        alert("Введіть ціле додатне число!");
-        return;
-    }
+if (Number.isInteger(count) && count >= 1) {
 
     let sum = 0;
-    let series = "";
+    let series = [];
 
-    for (let i = 1; i <= n; i++) {
-
+    for (let i = 1; i <= count; i++) {
+        series.push("1/" + i);
         sum += 1 / i;
-
-        if (i === 1) {
-            series += "1";
-        } else {
-            series += " + 1/" + i;
-        }
     }
 
-    let result = "Числовий ряд:\n";
-    result += series + "\n\n";
-    result += "Сума ряду = " + sum.toFixed(6);
+    console.log("Числовий ряд: " + series.join(" + "));
+    console.log("Сума ряду: " + sum.toFixed(6));
 
-    showResult("result2", result);
-
-    alert("Сума ряду = " + sum.toFixed(6));
+} else {
+    console.log("Помилка! Введіть додатне ціле число.");
 }
 
 
-// =====================================
-// ЗАВДАННЯ 3. ГРА «ВГАДАЙ ЧИСЛО»
-// =====================================
+// ========== ЗАВДАННЯ 3 ==========
+// Гра "Вгадай число"
 
-function task3() {
+console.log("ЗАВДАННЯ 3. ГРА «ВГАДАЙ ЧИСЛО»");
 
-    let secretNumber = Math.floor(Math.random() * 20) + 1;
+const secretNumber = Math.floor(Math.random() * 20) + 1;
 
-    let guess;
-    let attempts = 0;
+let guess;
+let attempts = 0;
 
-    alert("Я загадав число від 1 до 20. Спробуй його вгадати!");
+while (guess !== secretNumber) {
 
-    while (true) {
+    guess = Number(prompt("Завдання 3. Вгадайте число від 1 до 20:"));
 
-        let input = prompt("Введіть число від 1 до 20:");
-
-        if (input === null) {
-            alert("Гру завершено.");
-            showResult("result3", "Гру скасовано.");
-            return;
-        }
-
-        guess = Number(input);
-
-        if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
-            alert("Введіть ціле число від 1 до 20!");
-            continue;
-        }
-
-        attempts++;
-
-        if (guess < secretNumber) {
-
-            alert("Більше! Спробуйте ще раз.");
-
-        } else if (guess > secretNumber) {
-
-            alert("Менше! Спробуйте ще раз.");
-
-        } else {
-
-            alert("Вітаю! Ви вгадали число!");
-
-            break;
-        }
+    if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
+        console.log("Введіть число від 1 до 20.");
+        continue;
     }
 
-    let result = "Вітаю! Ви вгадали число " + secretNumber + "!\n";
-    result += "Кількість спроб: " + attempts;
+    attempts++;
 
-    showResult("result3", result);
+    if (guess < secretNumber) {
+        console.log("Загадане число більше.");
+
+    } else if (guess > secretNumber) {
+        console.log("Загадане число менше.");
+
+    } else {
+        console.log("Правильно! Ви вгадали число " + secretNumber);
+        console.log("Кількість спроб: " + attempts);
+    }
 }
 
-
-// =====================================
-// ПІДКЛЮЧЕННЯ КНОПОК ДО ФУНКЦІЙ
-// =====================================
-
-document.getElementById("task1").addEventListener("click", task1);
-document.getElementById("task2").addEventListener("click", task2);
-document.getElementById("task3").addEventListener("click", task3);
-
-console.log("Лабораторна робота №10 запущена!");
-
+console.log("Всі завдання виконано!");
