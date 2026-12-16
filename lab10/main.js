@@ -1,86 +1,106 @@
 
 console.log("ЛАБОРАТОРНА РОБОТА №10");
-console.log("ВАРІАНТ 1");
+console.log("Варіант 1");
 
 
-// ========== ЗАВДАННЯ 1 ==========
-// Побудова ромба з цифр
+// ЗАВДАННЯ 1. РОМБ ІЗ ЦИФР
 
-console.log("ЗАВДАННЯ 1. ПОБУДОВА РОМБА");
+console.log("ЗАВДАННЯ 1. РОМБ ІЗ ЦИФР");
 
-let n = 3;
+let n1 = Number(prompt("Введіть розмір ромба:"));
 
-for (let i = 1; i <= n; i++) {
-    let row = " ".repeat(n - i);
+if (Number.isInteger(n1) && n1 > 0) {
 
-    for (let j = 1; j <= i; j++) {
-        row += j;
+    for (let i = 1; i <= n1; i++) {
+        let row = " ".repeat(n1 - i);
+
+        for (let j = 1; j <= i; j++) {
+            row += j;
+        }
+
+        for (let j = i - 1; j >= 1; j--) {
+            row += j;
+        }
+
+        console.log(row);
     }
 
-    for (let j = i - 1; j >= 1; j--) {
-        row += j;
+    for (let i = n1 - 1; i >= 1; i--) {
+        let row = " ".repeat(n1 - i);
+
+        for (let j = 1; j <= i; j++) {
+            row += j;
+        }
+
+        for (let j = i - 1; j >= 1; j--) {
+            row += j;
+        }
+
+        console.log(row);
     }
 
-    console.log(row);
+} else {
+    console.log("Некоректний розмір ромба");
 }
 
-for (let i = n - 1; i >= 1; i--) {
-    let row = " ".repeat(n - i);
 
-    for (let j = 1; j <= i; j++) {
-        row += j;
+// ЗАВДАННЯ 2. ЧИСЛОВИЙ РЯД
+
+console.log("ЗАВДАННЯ 2. ЧИСЛОВИЙ РЯД");
+
+let n2 = Number(prompt("Введіть кількість членів ряду:"));
+
+if (Number.isInteger(n2) && n2 > 0) {
+
+    let sum = 0;
+    let series = "";
+
+    for (let i = 1; i <= n2; i++) {
+        sum += 1 / i;
+
+        series += "1/" + i;
+
+        if (i < n2) {
+            series += " + ";
+        }
     }
 
-    for (let j = i - 1; j >= 1; j--) {
-        row += j;
-    }
+    console.log("Числовий ряд: " + series);
+    console.log("Сума ряду: " + sum);
 
-    console.log(row);
+} else {
+    console.log("Некоректне значення n");
 }
 
 
-// ========== ЗАВДАННЯ 2 ==========
-// Обчислення суми числового ряду
-
-console.log("ЗАВДАННЯ 2. ОБЧИСЛЕННЯ СУМИ РЯДУ");
-
-let count = 5;
-let sum = 0;
-
-for (let i = 1; i <= count; i++) {
-    sum += 1 / i;
-    console.log("Доданок " + i + ": 1/" + i);
-}
-
-console.log("Сума ряду: " + sum.toFixed(6));
-
-
-// ========== ЗАВДАННЯ 3 ==========
-// Гра "Вгадай число"
+// ЗАВДАННЯ 3. ГРА «ВГАДАЙ ЧИСЛО»
 
 console.log("ЗАВДАННЯ 3. ГРА «ВГАДАЙ ЧИСЛО»");
 
 let secretNumber = Math.floor(Math.random() * 20) + 1;
-let guess = 0;
+let guess;
 let attempts = 0;
 
-// Демонстраційні спроби
 while (guess !== secretNumber) {
 
-    guess++;
+    guess = Number(prompt("Вгадайте число від 1 до 20:"));
+
+    if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
+        alert("Введіть ціле число від 1 до 20!");
+        continue;
+    }
 
     attempts++;
 
-    console.log("Спроба №" + attempts + ": " + guess);
-
     if (guess < secretNumber) {
-        console.log("Загадане число більше!");
+        alert("Загадане число більше!");
 
     } else if (guess > secretNumber) {
-        console.log("Загадане число менше!");
+        alert("Загадане число менше!");
 
     } else {
-        console.log("Вітаю! Число вгадано!");
+        alert("Вітаю! Ви вгадали число!");
+
         console.log("Загадане число: " + secretNumber);
         console.log("Кількість спроб: " + attempts);
     }
