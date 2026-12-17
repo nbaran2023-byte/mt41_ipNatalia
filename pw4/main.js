@@ -1,149 +1,108 @@
+// Спільний об'єкт для прототипного наслідування
+function BaseEntity() {}
 
-console.log("===== СИСТЕМА УПРАВЛІННЯ КУРСАМИ =====");
-
-// Спільний прототип
-const Person = {
-    showInfo() {
-        console.log("Ім'я:", this.name);
+BaseEntity.prototype.addItem = function(list, item) {
+    if (!list.includes(item)) {
+        list.push(item);
+        console.log(`${item} успішно додано.`);
+    } else {
+        console.log(`${item} вже є у списку.`);
     }
 };
 
-// 1. Об'єкт Course
-function Course(title) {
-    this.title = title;
+BaseEntity.prototype.showList = function(list) {
+    console.log(list);
+};
+
+// Об'єкт Course
+function Course(name) {
+    this.name = name;
     this.students = [];
 }
 
-Course.prototype = Object.create(Person);
+Course.prototype = Object.create(BaseEntity.prototype);
 Course.prototype.constructor = Course;
 
 Course.prototype.addStudent = function(student) {
-    this.students.push(student);
-    console.log(student.name + " доданий до курсу " + this.title);
+    this.addItem(this.students, student.name);
 };
 
-Course.prototype.showStudents = function() {
-    console.log("Студенти курсу " + this.title + ":");
-    this.students.forEach(student => {
-        console.log("- " + student.name);
-    });
-};
-
-// 2. Об'єкт Teacher
+// Об'єкт Teacher
 function Teacher(name) {
     this.name = name;
     this.courses = [];
 }
 
-Teacher.prototype = Object.create(Person);
+Teacher.prototype = Object.create(BaseEntity.prototype);
 Teacher.prototype.constructor = Teacher;
 
 Teacher.prototype.addCourse = function(course) {
-    this.courses.push(course);
-    console.log(this.name + " додав курс " + course.title);
+    this.addItem(this.courses, course.name);
 };
 
-Teacher.prototype.showCourses = function() {
-    console.log("Курси викладача " + this.name + ":");
-    this.courses.forEach(course => {
-        console.log("- " + course.title);
-    });
-};
-
-// 3. Об'єкт Student
+// Об'єкт Student
 function Student(name) {
     this.name = name;
     this.courses = [];
 }
 
-Student.prototype = Object.create(Person);
+Student.prototype = Object.create(BaseEntity.prototype);
 Student.prototype.constructor = Student;
 
 Student.prototype.viewCourses = function() {
-    console.log("Курси студента " + this.name + ":");
-
-    if (this.courses.length === 0) {
-        console.log("Студент ще не записаний на курси");
-    } else {
-        this.courses.forEach(course => {
-            console.log("- " + course.title);
-        });
-    }
+    console.log(`Курси студента ${this.name}:`);
+    this.showList(this.courses);
 };
 
 Student.prototype.addCourse = function(course) {
-    this.courses.push(course);
-    console.log(this.name + " записаний на курс " + course.title);
+    this.addItem(this.courses, course.name);
 };
 
-// 4. Створення тестових об'єктів
-
+// Створення тестових об'єктів
 const course1 = new Course("JavaScript");
 const course2 = new Course("HTML та CSS");
 
-const teacher1 = new Teacher("Олександр");
-const teacher2 = new Teacher("Марія");
+const teacher1 = new Teacher("Іван Петренко");
 
-const student1 = new Student("Анна");
-const student2 = new Student("Іван");
+const student1 = new Student("Наталія");
+const student2 = new Student("Олександр");
 
-// 5. Додавання курсів викладачам
-
-teacher1.addCourse(course1);
-teacher2.addCourse(course2);
-
-// 6. Додавання студентів до курсів
+// Додавання студентів до курсів
+console.log("Додавання студентів до курсів:");
 
 course1.addStudent(student1);
 course1.addStudent(student2);
-
 course2.addStudent(student1);
 
-// 7. Запис студентів на курси
+// Додавання курсів викладачу
+console.log("Додавання курсів викладачу:");
 
+teacher1.addCourse(course1);
+teacher1.addCourse(course2);
+
+// Додавання курсів студентам
 student1.addCourse(course1);
 student1.addCourse(course2);
 
 student2.addCourse(course1);
 
-// 8. Демонстрація роботи методів
+// Перегляд результатів
+console.log("Список студентів курсу JavaScript:");
+course1.showList(course1.students);
 
-console.log("\n===== ІНФОРМАЦІЯ ПРО ВИКЛАДАЧІВ =====");
+console.log("Список студентів курсу HTML та CSS:");
+course2.showList(course2.students);
 
-teacher1.showInfo();
-teacher1.showCourses();
+console.log("Курси викладача:");
+teacher1.showList(teacher1.courses);
 
-teacher2.showInfo();
-teacher2.showCourses();
-
-console.log("\n===== ІНФОРМАЦІЯ ПРО СТУДЕНТІВ =====");
-
-student1.showInfo();
+// Перегляд курсів студентів
 student1.viewCourses();
-
-student2.showInfo();
 student2.viewCourses();
 
-console.log("\n===== СПИСКИ СТУДЕНТІВ НА КУРСАХ =====");
+// Перевірка прототипного наслідування
+console.log("Перевірка прототипного наслідування:");
+console.log(course1 instanceof BaseEntity);
+console.log(teacher1 instanceof BaseEntity);
+console.log(student1 instanceof BaseEntity);
 
-course1.showStudents();
-course2.showStudents();
-
-console.log("\n===== ПЕРЕВІРКА ПРОТОТИПНОГО НАСЛІДУВАННЯ =====");
-
-console.log(
-    "Чи успадковує Student прототип Person:",
-    Object.getPrototypeOf(Student.prototype) === Person
-);
-
-console.log(
-    "Чи успадковує Teacher прототип Person:",
-    Object.getPrototypeOf(Teacher.prototype) === Person
-);
-
-console.log(
-    "Чи успадковує Course прототип Person:",
-    Object.getPrototypeOf(Course.prototype) === Person
-);
-
-console.log("===== КІНЕЦЬ ПРОГРАМИ =====");
